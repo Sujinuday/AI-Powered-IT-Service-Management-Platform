@@ -6,6 +6,8 @@ from .views import (
     TicketDetailView,
     TicketStatusUpdateView,
     TicketAssignmentView,
+    TicketCommentListCreateView,
+    TicketHistoryListView,
 )
 
 urlpatterns = [
@@ -30,11 +32,24 @@ urlpatterns = [
         name="ticket-status-update",
     ),
 
-    # Assign a ticket to an engineer (Admin only)
+    # Assign a ticket to an engineer
     path(
         "<int:pk>/assign/",
         TicketAssignmentView.as_view(),
         name="ticket-assignment",
     ),
-]
 
+    # View or create ticket comments
+    path(
+        "<int:pk>/comments/",
+        TicketCommentListCreateView.as_view(),
+        name="ticket-comments",
+    ),
+
+    # View history for a ticket
+    path(
+        "<int:pk>/history/",
+        TicketHistoryListView.as_view(),
+        name="ticket-history",
+    ),
+]

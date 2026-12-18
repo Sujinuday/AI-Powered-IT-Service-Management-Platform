@@ -93,4 +93,45 @@ class TicketComment(models.Model):
 
     def __str__(self):
         return f"Comment by {self.author.username} on {self.ticket.title}"
+
+class TicketHistory(models.Model):
+
+    ticket = models.ForeignKey(
+        Ticket,
+        on_delete=models.CASCADE,
+        related_name="history"
+    )
+
+    performed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="ticket_history"
+    )
+
+    action = models.CharField(max_length=50)
+
+    description = models.TextField()
+
+    old_value = models.CharField(
+        max_length=100,
+        blank=True,
+        null=True
+    )
+
+    new_value = models.CharField(
+        max_length=100,
+        blank=True,
+        null=True
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"{self.action} - Ticket #{self.ticket.id}"
+    
     

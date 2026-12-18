@@ -1,6 +1,6 @@
 
 from rest_framework import serializers
-from .models import Ticket, TicketComment
+from .models import Ticket, TicketComment, TicketHistory
 
 
 class TicketSerializer(serializers.ModelSerializer):
@@ -75,3 +75,35 @@ class TicketCommentSerializer(serializers.ModelSerializer):
             "created_at",
         ]
 
+
+class TicketHistorySerializer(serializers.ModelSerializer):
+
+    performed_by_username = serializers.CharField(
+        source="performed_by.username",
+        read_only=True,
+        allow_null=True
+    )
+
+    performed_by_role = serializers.CharField(
+        source="performed_by.profile.role",
+        read_only=True,
+        allow_null=True
+    )
+
+    class Meta:
+        model = TicketHistory
+
+        fields = [
+            "id",
+            "ticket",
+            "performed_by",
+            "performed_by_username",
+            "performed_by_role",
+            "action",
+            "description",
+            "old_value",
+            "new_value",
+            "created_at",
+        ]
+
+        read_only_fields = fields

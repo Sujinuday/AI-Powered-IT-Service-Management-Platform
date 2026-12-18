@@ -1,6 +1,6 @@
 
 from django.contrib import admin
-from .models import Ticket, TicketComment
+from .models import Ticket, TicketComment, TicketHistory
 
 
 @admin.register(Ticket)
@@ -38,3 +38,33 @@ class TicketCommentAdmin(admin.ModelAdmin):
         'author__username',
         'ticket__title',
     )
+
+@admin.register(TicketHistory)
+class TicketHistoryAdmin(admin.ModelAdmin):
+
+    list_display = (
+        'ticket',
+        'action',
+        'performed_by',
+        'description',
+        'created_at',
+    )
+
+    list_filter = ('action', 'created_at')
+
+    search_fields = (
+        'ticket__title',
+        'performed_by__username',
+        'description',
+    )
+
+    readonly_fields = (
+        'ticket',
+        'performed_by',
+        'action',
+        'description',
+        'old_value',
+        'new_value',
+        'created_at',
+    )
+

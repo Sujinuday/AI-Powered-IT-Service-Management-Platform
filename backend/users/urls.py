@@ -4,7 +4,10 @@ from django.urls import path
 from .views import (
     RegisterView,
     CurrentUserView,
-    EngineerListView
+    EngineerListView,
+    AdminUserListView,
+    AdminUserStatusUpdateView,
+    AdminUserRoleUpdateView,
 )
 
 from rest_framework_simplejwt.views import (
@@ -22,4 +25,18 @@ urlpatterns = [
     path("me/", CurrentUserView.as_view(), name="current_user"),
 
     path("engineers/", EngineerListView.as_view(), name="engineer-list"),
+
+    path("admin/users/", AdminUserListView.as_view(), name="admin-user-list"),
+
+    path(
+        "admin/users/<int:pk>/status/",
+        AdminUserStatusUpdateView.as_view(),
+        name="admin-user-status-update"
+    ),
+
+    path(
+        "admin/users/<int:pk>/role/",
+        AdminUserRoleUpdateView.as_view(),
+        name="admin-user-role-update"
+    ),
 ]
